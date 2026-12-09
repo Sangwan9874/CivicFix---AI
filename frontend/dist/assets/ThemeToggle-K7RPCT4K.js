@@ -1,0 +1,35 @@
+import{r as e}from"./rolldown-runtime-pP25SEvz.js";import{i as t,t as n}from"./react-vendor-B32bllaR.js";import{d as r,l as i}from"./index-DFApbL5B.js";import{s as a}from"./motion-vendor-ByPyKOdi.js";var o={name:`moon`,size:24,node:[[`path`,{d:`M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401`,key:`kfwtm`}]]};o.node;var s=i(o),c={name:`sun`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`4`,key:`4exip2`}],[`path`,{d:`M12 2v2`,key:`tus03m`}],[`path`,{d:`M12 20v2`,key:`1lh1kg`}],[`path`,{d:`m4.93 4.93 1.41 1.41`,key:`149t6j`}],[`path`,{d:`m17.66 17.66 1.41 1.41`,key:`ptbguv`}],[`path`,{d:`M2 12h2`,key:`1t8f8n`}],[`path`,{d:`M20 12h2`,key:`1q8mjw`}],[`path`,{d:`m6.34 17.66-1.41 1.41`,key:`1m8zz5`}],[`path`,{d:`m19.07 4.93-1.41 1.41`,key:`1shlcs`}]]};c.node;var l=i(c),u=e(t(),1),d=n();function f({className:e=``,id:t=`themeToggleBtn`,size:n=`sm`}){let{isDark:i,toggleTheme:o}=r(),[c,f]=(0,u.useState)([]),[p,m]=(0,u.useState)(!1),h=(0,u.useRef)(null),g=(0,u.useRef)(null),_=n===`sm`,v=i?`Switch to light mode`:`Switch to dark mode`;(0,u.useEffect)(()=>()=>{g.current&&clearTimeout(g.current)},[]);let y=()=>{let e=[];for(let t=0;t<3;t++)e.push({id:t,delay:t*.1,duration:.6+t*.1});f(e),m(!0),g.current&&clearTimeout(g.current),g.current=setTimeout(()=>{m(!1),f([])},1e3)};return(0,d.jsx)(`div`,{className:`relative inline-flex items-center shrink-0 ${e}`,children:(0,d.jsxs)(a.button,{ref:h,id:t,type:`button`,onClick:e=>{y(),o(e)},className:`relative flex items-center rounded-full transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 touch-manipulation ${_?`h-[30px] w-[54px] p-[3px]`:`h-[64px] w-[104px] p-[6px]`}`,style:{background:i?`radial-gradient(ellipse at top left, #1e293b 0%, #0f172a 40%, #020617 100%)`:`radial-gradient(ellipse at top left, #ffffff 0%, #f1f5f9 40%, #cbd5e1 100%)`,boxShadow:i?`
+              inset 4px 4px 10px rgba(0, 0, 0, 0.9),
+              inset -4px -4px 10px rgba(71, 85, 105, 0.35),
+              inset 0 2px 4px rgba(0, 0, 0, 1),
+              inset 0 -2px 4px rgba(71, 85, 105, 0.35),
+              0 1px 1px rgba(255, 255, 255, 0.05),
+              0 4px 12px rgba(0, 0, 0, 0.45)
+            `:`
+              inset 4px 4px 10px rgba(148, 163, 184, 0.5),
+              inset -4px -4px 10px rgba(255, 255, 255, 1),
+              inset 0 2px 4px rgba(148, 163, 184, 0.4),
+              inset 0 -2px 4px rgba(255, 255, 255, 1),
+              0 1px 2px rgba(255, 255, 255, 1),
+              0 4px 12px rgba(0, 0, 0, 0.08)
+            `,border:i?`1.5px solid rgba(51, 65, 85, 0.7)`:`1.5px solid rgba(203, 213, 225, 0.7)`},"aria-label":v,title:v,"aria-pressed":i,whileTap:{scale:.96},children:[(0,d.jsx)(`div`,{className:`absolute inset-[2px] rounded-full pointer-events-none`,style:{boxShadow:i?`inset 0 2px 5px rgba(0, 0, 0, 0.9), inset 0 -1px 2px rgba(71, 85, 105, 0.3)`:`inset 0 2px 5px rgba(100, 116, 139, 0.35), inset 0 -1px 2px rgba(255, 255, 255, 0.8)`}}),(0,d.jsx)(`div`,{className:`absolute inset-0 rounded-full pointer-events-none`,style:{background:i?`
+                radial-gradient(ellipse at top, rgba(71, 85, 105, 0.15) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(71, 85, 105, 0.2) 0%, transparent 30%, transparent 70%, rgba(0, 0, 0, 0.3) 100%)
+              `:`
+                radial-gradient(ellipse at top, rgba(255, 255, 255, 0.8) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.7) 0%, transparent 30%, transparent 70%, rgba(148, 163, 184, 0.15) 100%)
+              `,mixBlendMode:`overlay`}}),(0,d.jsx)(`div`,{className:`absolute inset-0 rounded-full pointer-events-none`,style:{boxShadow:i?`inset 0 0 12px rgba(0, 0, 0, 0.5)`:`inset 0 0 12px rgba(148, 163, 184, 0.2)`}}),(0,d.jsxs)(`div`,{className:`absolute inset-0 flex items-center justify-between pointer-events-none ${_?`px-2`:`px-4`}`,children:[(0,d.jsx)(l,{size:_?11:20,className:i?`text-yellow-100/70`:`text-amber-600`}),(0,d.jsx)(s,{size:_?11:20,className:i?`text-yellow-100`:`text-slate-600/80`})]}),(0,d.jsxs)(a.div,{className:`relative z-10 flex items-center justify-center rounded-full overflow-hidden ${_?`h-[21px] w-[21px]`:`h-[44px] w-[44px]`}`,style:{background:i?`linear-gradient(145deg, #64748b 0%, #475569 50%, #334155 100%)`:`linear-gradient(145deg, #ffffff 0%, #fefefe 50%, #f8fafc 100%)`,boxShadow:i?`
+                inset 2px 2px 4px rgba(100, 116, 139, 0.4),
+                inset -2px -2px 4px rgba(0, 0, 0, 0.8),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15),
+                0 1px 2px rgba(255, 255, 255, 0.1),
+                0 6px 16px rgba(0, 0, 0, 0.6),
+                0 2px 6px rgba(0, 0, 0, 0.45)
+              `:`
+                inset 2px 2px 4px rgba(203, 213, 225, 0.3),
+                inset -2px -2px 4px rgba(255, 255, 255, 1),
+                inset 0 1px 2px rgba(255, 255, 255, 1),
+                0 1px 2px rgba(255, 255, 255, 1),
+                0 6px 16px rgba(0, 0, 0, 0.18),
+                0 2px 6px rgba(0, 0, 0, 0.1)
+              `,border:i?`1.5px solid rgba(148, 163, 184, 0.35)`:`1.5px solid rgba(255, 255, 255, 0.95)`},initial:!1,animate:{x:i?_?24:46:0},transition:{type:`spring`,stiffness:300,damping:20},children:[(0,d.jsx)(`div`,{className:`absolute inset-0 rounded-full pointer-events-none`,style:{background:`linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 0%, transparent 40%, rgba(0, 0, 0, 0.1) 100%)`,mixBlendMode:`overlay`}}),p&&c.map(e=>(0,d.jsx)(a.div,{className:`absolute inset-0 flex items-center justify-center pointer-events-none`,children:(0,d.jsx)(a.div,{className:`absolute rounded-full`,style:{width:_?`7px`:`10px`,height:_?`7px`:`10px`,background:i?`radial-gradient(circle, rgba(147, 197, 253, 0.5) 0%, rgba(147, 197, 253, 0) 70%)`:`radial-gradient(circle, rgba(251, 191, 36, 0.7) 0%, rgba(251, 191, 36, 0) 70%)`,mixBlendMode:`normal`},initial:{scale:0,opacity:0},animate:{scale:i?6:8,opacity:[0,1,0]},transition:{duration:i?.5:e.duration,delay:e.delay,ease:`easeOut`},children:(0,d.jsx)(`div`,{className:`absolute inset-0 rounded-full opacity-40`,style:{backgroundImage:`url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,mixBlendMode:`overlay`}})})},e.id)),(0,d.jsx)(`div`,{className:`relative z-10`,children:i?(0,d.jsx)(s,{size:_?11:20,className:`text-yellow-200`}):(0,d.jsx)(l,{size:_?11:20,className:`text-amber-500`})})]})]})})}function p({className:e=``,id:t=`themeToggleBtn`,size:n=`sm`}){return(0,d.jsx)(f,{id:t,className:e,size:n})}export{p as t};
