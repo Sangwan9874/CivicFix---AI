@@ -6,20 +6,30 @@ connectivity check helper.
 """
 
 # --- Section: Imports ---
+import os
+
 from sqlalchemy import URL, create_engine, text
 from sqlalchemy.orm import sessionmaker
 
 from app.config import require_env
 
 # --- Section: Engine & Session Configuration ---
-DATABASE_URL = URL.create(
-    drivername="postgresql+psycopg",
-    username=require_env("DB_USER"),
-    password=require_env("DB_PASSWORD"),
-    host=require_env("DB_HOST"),
-    port=int(require_env("DB_PORT")),
-    database=require_env("DB_NAME"),
-)
+_raw_database_url = (os.getenv("DATABASE_URL") or "").strip()
+if _raw_database_url:
+    if _raw_database_url.startswith("postgres://"):
+        _raw_database_url = "postgresql+psycopg://" + _raw_database_url[len("postgres://") :]
+    elif _raw_database_url.startswith("postgresql://"):
+        _raw_database_url = "postgresql+psycopg://" + _raw_database_url[len("postgresql://") :]
+    DATABASE_URL = _raw_database_url
+else:
+    DATABASE_URL = URL.create(
+        drivername="postgresql+psycopg",
+        username=require_env("DB_USER"),
+        password=require_env("DB_PASSWORD"),
+        host=require_env("DB_HOST"),
+        port=int(require_env("DB_PORT")),
+        database=require_env("DB_NAME"),
+    )
 
 engine = create_engine(DATABASE_URL)
 
