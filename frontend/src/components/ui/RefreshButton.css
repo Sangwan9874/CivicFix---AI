@@ -1,0 +1,390 @@
+/*
+ * From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/plastic-owl-22
+ * MIT License, Copyright (c) andrew-demchenk0, andrew-demchenk0 (A), andrew-demchenk0 (A)
+ */
+
+.civic-refresh-btn {
+  --cr-focus: #10b981;
+  --cr-font: var(--color-navy, #181a20);
+  --cr-bg: var(--color-surface, #fffdf8);
+  --cr-bg-sub: var(--color-surface-canvas, #f4ede0);
+  --cr-main: var(--color-primary, #059669);
+
+  position: relative;
+  width: 128px;
+  height: 36px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--cr-main);
+  box-shadow: 3px 3px var(--cr-main);
+  background-color: var(--cr-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+:root[data-theme="dark"] .civic-refresh-btn {
+  --cr-font: var(--color-navy, #e8eef7);
+  --cr-bg: var(--color-surface, #0f1623);
+  --cr-bg-sub: var(--color-surface-raised, #162032);
+  --cr-main: #34d399;
+}
+
+.civic-refresh-btn__text,
+.civic-refresh-btn__icon {
+  transition: all 0.3s ease;
+}
+
+.civic-refresh-btn__text {
+  transform: translateX(22px);
+  color: var(--cr-font);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  user-select: none;
+}
+
+.civic-refresh-btn__icon {
+  position: absolute;
+  left: 0;
+  transform: translateX(90px);
+  height: 100%;
+  width: 34px;
+  background-color: var(--cr-bg-sub);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.civic-refresh-btn__svg {
+  width: 17px;
+  height: 17px;
+  fill: var(--cr-main);
+  transition: transform 0.3s ease;
+}
+
+.civic-refresh-btn__svg--spinning {
+  animation: civic-refresh-spin 0.85s linear infinite;
+}
+
+@keyframes civic-refresh-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.civic-refresh-btn:hover:not(:disabled) {
+  background-color: var(--cr-bg);
+}
+
+.civic-refresh-btn:hover:not(:disabled) .civic-refresh-btn__text {
+  color: transparent;
+}
+
+.civic-refresh-btn:hover:not(:disabled) .civic-refresh-btn__icon {
+  width: 124px;
+  transform: translateX(0);
+}
+
+.civic-refresh-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px var(--cr-main);
+}
+
+.civic-refresh-btn:focus-visible {
+  outline: 2px solid var(--cr-focus);
+  outline-offset: 2px;
+}
+
+.civic-refresh-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Wide back-navigation variant (e.g., Back to my reports) */
+.civic-refresh-btn--back {
+  width: 176px;
+}
+
+.civic-refresh-btn--back .civic-refresh-btn__text {
+  transform: translateX(16px);
+}
+
+.civic-refresh-btn--back .civic-refresh-btn__icon {
+  transform: translateX(138px);
+  color: var(--cr-main);
+}
+
+.civic-refresh-btn--back:hover:not(:disabled) .civic-refresh-btn__icon {
+  width: 172px;
+  transform: translateX(0);
+}
+
+/* Sign Out muted danger variant */
+.civic-refresh-btn--signout {
+  --cr-focus: #9f525a;
+  --cr-font: #6e2d35;
+  --cr-bg: var(--color-surface, #fffdf8);
+  --cr-bg-sub: #f6eaec;
+  --cr-main: #a8555e;
+}
+
+:root[data-theme="dark"] .civic-refresh-btn--signout {
+  --cr-focus: #b8737b;
+  --cr-font: #d6a5aa;
+  --cr-bg: var(--color-surface, #0f1623);
+  --cr-bg-sub: rgba(168, 85, 94, 0.16);
+  --cr-main: #b8737b;
+}
+
+.civic-refresh-btn--signout .civic-refresh-btn__icon {
+  color: var(--cr-main);
+}
+
+.civic-refresh-btn--signout.w-full {
+  width: 100%;
+  justify-content: center;
+}
+
+.civic-refresh-btn--signout.w-full .civic-refresh-btn__text {
+  transform: translateX(-16px);
+}
+
+.civic-refresh-btn--signout.w-full .civic-refresh-btn__icon {
+  left: auto;
+  right: 0;
+  transform: none;
+  width: 38px;
+}
+
+.civic-refresh-btn--signout.w-full:hover:not(:disabled) .civic-refresh-btn__icon {
+  width: 100%;
+  transform: none;
+}
+
+/* Mint CTA variant (e.g., Report New Issue) */
+.civic-refresh-btn--mint {
+  width: 176px;
+  --cr-font: #022c22;
+  --cr-bg: #86efac;
+  --cr-bg-sub: #4ade80;
+  --cr-main: #065f46;
+  --cr-icon-color: #022c22;
+}
+
+:root[data-theme="dark"] .civic-refresh-btn--mint {
+  --cr-font: #022c22;
+  --cr-bg: #6ee7b7;
+  --cr-bg-sub: #34d399;
+  --cr-main: #10b981;
+  --cr-icon-color: #022c22;
+}
+
+.civic-refresh-btn--mint .civic-refresh-btn__text {
+  transform: translateX(15px);
+  font-weight: 800;
+}
+
+.civic-refresh-btn--mint .civic-refresh-btn__icon {
+  transform: translateX(138px);
+  width: 34px;
+  color: var(--cr-icon-color);
+}
+
+.civic-refresh-btn--mint:hover:not(:disabled) .civic-refresh-btn__icon {
+  width: 172px;
+  transform: translateX(0);
+}
+
+/* Hero CTA variant (matches landing page theme with glossy surface) */
+.civic-refresh-btn--hero {
+  width: 196px;
+  height: 52px;
+  border-radius: 14px;
+  font-size: 14px;
+  text-decoration: none;
+  --cr-font: #181a20;
+  --cr-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, #f3ede0 58%, #e4efe8 100%);
+  --cr-bg-sub: linear-gradient(145deg, #e7f4ec 0%, #d3ebdc 100%);
+  --cr-main: #059669;
+  --cr-icon-color: #059669;
+  background: var(--cr-bg);
+  box-shadow: 4px 4px var(--cr-main), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.civic-refresh-btn--hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.15) 45%,
+    transparent 52%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+:root[data-theme="dark"] .civic-refresh-btn--hero {
+  --cr-font: #ece9e2;
+  --cr-bg: linear-gradient(145deg, #182334 0%, #101927 55%, #0d211d 100%);
+  --cr-bg-sub: linear-gradient(145deg, #1b2e2a 0%, #122421 100%);
+  --cr-main: #10b981;
+  --cr-icon-color: #34d399;
+  box-shadow: 4px 4px var(--cr-main), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme="dark"] .civic-refresh-btn--hero::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 45%,
+    transparent 52%
+  );
+}
+
+.civic-refresh-btn--hero .civic-refresh-btn__text {
+  transform: translateX(20px);
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  position: relative;
+  z-index: 1;
+}
+
+.civic-refresh-btn--hero .civic-refresh-btn__icon {
+  transform: translateX(148px);
+  width: 44px;
+  background: var(--cr-bg-sub);
+  color: var(--cr-icon-color);
+  z-index: 1;
+}
+
+.civic-refresh-btn--hero:hover:not(:disabled) {
+  background: var(--cr-bg);
+}
+
+.civic-refresh-btn--hero:hover:not(:disabled) .civic-refresh-btn__icon {
+  width: 192px;
+  transform: translateX(0);
+}
+
+.civic-refresh-btn--hero:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px var(--cr-main);
+}
+
+/* Compact navbar size for the hero-styled button (e.g. Sign in) */
+.civic-refresh-btn--hero-sm {
+  width: 124px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 12px;
+  box-shadow: 3px 3px var(--cr-main), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+:root[data-theme="dark"] .civic-refresh-btn--hero-sm {
+  box-shadow: 3px 3px var(--cr-main), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+.civic-refresh-btn--hero-sm .civic-refresh-btn__text {
+  transform: translateX(18px);
+}
+
+.civic-refresh-btn--hero-sm .civic-refresh-btn__icon {
+  transform: translateX(86px);
+  width: 34px;
+}
+
+.civic-refresh-btn--hero-sm:hover:not(:disabled) .civic-refresh-btn__icon {
+  width: 120px;
+  transform: translateX(0);
+}
+
+.civic-refresh-btn--hero-sm:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px var(--cr-main);
+}
+
+/* Hero Secondary CTA variant (Explore How It Works) */
+.civic-refresh-btn--hero-secondary {
+  width: 232px;
+  height: 52px;
+  border-radius: 14px;
+  font-size: 14px;
+  text-decoration: none;
+  --cr-font: #181a20;
+  --cr-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, #f5f0e6 58%, #ebe3d3 100%);
+  --cr-bg-sub: linear-gradient(145deg, #efe9dc 0%, #e4dccb 100%);
+  --cr-main: #7e7566;
+  --cr-icon-color: #5c5549;
+  background: var(--cr-bg);
+  box-shadow: 4px 4px var(--cr-main), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.civic-refresh-btn--hero-secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.14) 45%,
+    transparent 52%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+:root[data-theme="dark"] .civic-refresh-btn--hero-secondary {
+  --cr-font: #ece9e2;
+  --cr-bg: linear-gradient(145deg, #171f2e 0%, #101724 58%, #0c121d 100%);
+  --cr-bg-sub: linear-gradient(145deg, #1d2738 0%, #141c2b 100%);
+  --cr-main: #475569;
+  --cr-icon-color: #cbd5e1;
+  box-shadow: 4px 4px var(--cr-main), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="dark"] .civic-refresh-btn--hero-secondary::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.03) 45%,
+    transparent 52%
+  );
+}
+
+.civic-refresh-btn--hero-secondary .civic-refresh-btn__text {
+  transform: translateX(18px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  position: relative;
+  z-index: 1;
+}
+
+.civic-refresh-btn--hero-secondary .civic-refresh-btn__icon {
+  transform: translateX(184px);
+  width: 44px;
+  background: var(--cr-bg-sub);
+  color: var(--cr-icon-color);
+  z-index: 1;
+}
+
+.civic-refresh-btn--hero-secondary:hover:not(:disabled) {
+  background: var(--cr-bg);
+}
+
+.civic-refresh-btn--hero-secondary:hover:not(:disabled) .civic-refresh-btn__icon {
+  width: 228px;
+  transform: translateX(0);
+}
+
+.civic-refresh-btn--hero-secondary:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px var(--cr-main);
+}

@@ -1,0 +1,107 @@
+{
+  "summary": {
+    "total_samples": 1,
+    "total_genuine": 1,
+    "total_ai": 0,
+    "ai_detection_rate": 0.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "inconclusive_rate_total": 0.0,
+    "inconclusive_rate_genuine": 0.0,
+    "inconclusive_rate_ai": 0.0,
+    "error_rate": 0.0,
+    "overall_criterion_match_rate": 1.0,
+    "mean_latency_seconds": 4.1082,
+    "per_category": {
+      "CAMERA_REAL": {
+        "category": "CAMERA_REAL",
+        "total_count": 1,
+        "is_ai_category": false,
+        "matches_criterion_count": 1,
+        "criterion_match_rate": 1.0,
+        "detected_count": 0,
+        "not_detected_count": 1,
+        "inconclusive_count": 0,
+        "error_count": 0,
+        "avg_latency_seconds": 4.1082
+      },
+      "AI_GENERATED_GEMINI": {
+        "category": "AI_GENERATED_GEMINI",
+        "total_count": 0,
+        "is_ai_category": true,
+        "matches_criterion_count": 0,
+        "criterion_match_rate": 0.0,
+        "detected_count": 0,
+        "not_detected_count": 0,
+        "inconclusive_count": 0,
+        "error_count": 0,
+        "avg_latency_seconds": 0.0
+      },
+      "WHATSAPP_COMPRESSED_REAL": {
+        "category": "WHATSAPP_COMPRESSED_REAL",
+        "total_count": 0,
+        "is_ai_category": false,
+        "matches_criterion_count": 0,
+        "criterion_match_rate": 0.0,
+        "detected_count": 0,
+        "not_detected_count": 0,
+        "inconclusive_count": 0,
+        "error_count": 0,
+        "avg_latency_seconds": 0.0
+      },
+      "EDITED_REAL": {
+        "category": "EDITED_REAL",
+        "total_count": 0,
+        "is_ai_category": false,
+        "matches_criterion_count": 0,
+        "criterion_match_rate": 0.0,
+        "detected_count": 0,
+        "not_detected_count": 0,
+        "inconclusive_count": 0,
+        "error_count": 0,
+        "avg_latency_seconds": 0.0
+      },
+      "SCREENSHOT_REAL": {
+        "category": "SCREENSHOT_REAL",
+        "total_count": 0,
+        "is_ai_category": false,
+        "matches_criterion_count": 0,
+        "criterion_match_rate": 0.0,
+        "detected_count": 0,
+        "not_detected_count": 0,
+        "inconclusive_count": 0,
+        "error_count": 0,
+        "avg_latency_seconds": 0.0
+      },
+      "AI_GENERATED_CHATGPT": {
+        "category": "AI_GENERATED_CHATGPT",
+        "total_count": 0,
+        "is_ai_category": true,
+        "matches_criterion_count": 0,
+        "criterion_match_rate": 0.0,
+        "detected_count": 0,
+        "not_detected_count": 0,
+        "inconclusive_count": 0,
+        "error_count": 0,
+        "avg_latency_seconds": 0.0
+      }
+    }
+  },
+  "records": [
+    {
+      "test_image_id": "cam_test_01",
+      "image_path": "/Users/arunsangwan/Desktop/CivicFix-AI/backend/evaluation/data/cam_real_pothole_01.jpg",
+      "image_sha256": "3cfb54b91713d07f7a4c3dda779a27e08c9f34152faacba3ba4b1af30c5d8262",
+      "ground_truth_category": "CAMERA_REAL",
+      "ground_truth_is_ai": false,
+      "gemini_status": "NOT_DETECTED",
+      "gemini_explanation": "The image displays realistic textures, consistent lighting, and plausible street geometry without prominent structural inconsistencies or artifacts typically associated with AI generation.",
+      "model_identifier": "gemini-3.5-flash-lite",
+      "error_code": null,
+      "latency_seconds": 4.1082,
+      "matches_criterion": true,
+      "outcome_type": "TRUE_NEGATIVE",
+      "evaluated_at": "2026-11-23T17:55:41.828693+00:00"
+    }
+  ]
+}

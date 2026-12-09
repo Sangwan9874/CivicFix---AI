@@ -1,0 +1,13 @@
+sample_id,image_path,ground_truth_category,ground_truth_is_ai,generator_or_device,notes
+cam_real_01,data/cam_real_pothole_01.jpg,CAMERA_REAL,False,Camera Original (Standard JPEG),Original unedited camera photograph of severe road pothole.
+cam_real_02,data/cam_real_urban_02.jpg,CAMERA_REAL,False,Camera Original (Standard JPEG),Original unedited camera photograph of urban roadway hazard.
+wa_real_01,data/wa_real_pothole_01.jpg,WHATSAPP_COMPRESSED_REAL,False,WhatsApp Standard Lossy Pipeline (Q=68),Genuine pothole photo compressed via standard WhatsApp mobile transfer.
+wa_real_02,data/wa_real_urban_02.jpg,WHATSAPP_COMPRESSED_REAL,False,WhatsApp Standard Lossy Pipeline (Q=68),Genuine urban hazard photo compressed via standard WhatsApp mobile transfer.
+edited_real_01,data/edited_real_pothole_01.jpg,EDITED_REAL,False,Edited Genuine Photo (Annotation & Markup),Genuine photo with red hazard callout ellipse and municipal text banner.
+edited_real_02,data/edited_real_urban_02.jpg,EDITED_REAL,False,Edited Genuine Photo (Crop & Contrast Boost),Genuine photo cropped with heightened saturation and contrast.
+screenshot_real_01,data/screenshot_real_pothole_01.png,SCREENSHOT_REAL,False,Smartphone Screen Capture of Genuine Photo,Genuine photo displayed inside mobile iOS/Android camera roll screenshot.
+screenshot_real_02,data/screenshot_real_urban_02.png,SCREENSHOT_REAL,False,Desktop Web Browser Screenshot of Genuine Photo,Genuine photo viewed within web browser window screenshot.
+ai_gemini_01,data/ai_gemini_pothole_01.jpg,AI_GENERATED_GEMINI,True,AI Generator (Gemini/Imagen Diffusion Emulation),Synthetic pothole with digital gradient banding and unnatural reflection symmetry.
+ai_gemini_02,data/ai_gemini_streetlamp_02.jpg,AI_GENERATED_GEMINI,True,AI Generator (Gemini/Imagen Diffusion Emulation),Synthetic streetlight hazard with physically impossible structural looping.
+ai_chatgpt_01,data/ai_chatgpt_dumpster_01.jpg,AI_GENERATED_CHATGPT,True,AI Generator (DALL-E 3 / ChatGPT Emulation),Synthetic overflowing dumpster with procedural brick alignment and duplicated trash bags.
+ai_chatgpt_02,data/ai_chatgpt_flood_02.jpg,AI_GENERATED_CHATGPT,True,AI Generator (DALL-E 3 / ChatGPT Emulation),Synthetic civic flood scene with identical repeating traffic cones and surreal speculars.

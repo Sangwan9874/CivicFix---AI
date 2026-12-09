@@ -1,0 +1,11 @@
+sample_id,image_path,label,source_category,source_group_id,split,generator_or_device,provenance_confidence,capture_notes
+# EXAMPLE TEMPLATE ONLY — replace these placeholder rows with verified local image paths before running scripts.calibrate_dda_dataset
+# real_iphone_001,data/calibration/real_iphone_001.heic,real,camera_original_real,grp_pothole_001,calibration,iPhone 15 Pro,verified_original,"Original HEIC capture with EXIF present"
+# real_wa_001,data/calibration/real_wa_001.jpg,real,whatsapp_compressed_real,grp_pothole_001,calibration,iPhone 15 Pro -> WhatsApp Standard,verified_original,"Same scene sent via WhatsApp to test compression resilience in same split"
+# real_android_002,data/validation/real_android_002.jpg,real,camera_original_real,grp_garbage_002,validation,Pixel 8,verified_original,"Direct JPEG rear camera"
+# real_web_003,data/test/real_web_003.jpg,real,internet_downloaded_real,grp_drain_003,test,Municipal News Photojournalism,documented_secondary,"Published civic news photo prior to generative era"
+# real_shot_004,data/test/real_shot_004.png,real,edited_or_screenshot_real,grp_street_004,test,iOS Screenshot of Photos App,verified_original,"Cropped real photo saved as PNG"
+# ai_flux_001,data/calibration/ai_flux_001.png,ai_generated,ai_generated_civic,grp_ai_pothole_001,calibration,FLUX.1-dev,verified_generator,"Generated prompt: flooded pothole residential street"
+# ai_sdxl_002,data/validation/ai_sdxl_002.jpg,ai_generated,ai_generated_civic,grp_ai_garbage_002,validation,SDXL 1.0 (JPEG q=85),verified_generator,"AI image saved with JPEG compression to test compressed fakes"
+# ai_midjourney_003,data/test/ai_midjourney_003.png,ai_generated,ai_generated_civic,grp_ai_drain_003,test,Midjourney v6.1,verified_generator,"Held-out generator unseen during threshold calibration"
+

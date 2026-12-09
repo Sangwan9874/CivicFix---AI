@@ -1,0 +1,38 @@
+{
+  "$schema_notes": "CivicFix AI DDA Empirical Calibration Manifest Template (v1). All paths resolve relative to this file or repo root unless absolute. Never split variants sharing source_group_id or identical SHA-256 bytes across calibration/validation/test.",
+  "required_labels": [
+    "real",
+    "ai_generated"
+  ],
+  "recommended_source_categories": [
+    "camera_original_real",
+    "whatsapp_compressed_real",
+    "internet_downloaded_real",
+    "edited_or_screenshot_real",
+    "ai_generated_civic"
+  ],
+  "recommended_splits": [
+    "calibration",
+    "validation",
+    "test"
+  ],
+  "minimum_recommended_counts": {
+    "calibration": {
+      "total": 120,
+      "real_per_category": 15,
+      "ai_generated_across_generators": 60
+    },
+    "validation": {
+      "total": 90,
+      "real_total": 45,
+      "ai_generated_total": 45
+    },
+    "test": {
+      "total": 150,
+      "real_per_category": 20,
+      "ai_generated_across_generators": 70
+    }
+  },
+  "samples": []
+}
+

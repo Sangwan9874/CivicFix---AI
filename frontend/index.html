@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme_pref') || localStorage.getItem('civicfix_theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="description" content="CivicFix AI — Next-generation civic grievance platform where citizens report infrastructure issues and AI routes them to verified municipal authorities." />
+    <title>CivicFix AI — Intelligent Civic Infrastructure &amp; Grievance Platform</title>
+
+    <!-- Open Graph / Social Sharing Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CivicFix AI" />
+    <meta property="og:title" content="CivicFix AI — Intelligent Civic Infrastructure &amp; Grievance Platform" />
+    <meta property="og:description" content="Report local infrastructure issues — potholes, dark streets, sanitation, drainage, water leaks. AI-assisted triage and verified municipal dispatch." />
+    <meta property="og:image" content="/hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CivicFix AI — Intelligent Civic Infrastructure &amp; Grievance Platform" />
+    <meta name="twitter:description" content="AI-assisted civic grievance platform routing neighborhood issues directly to verified municipal authorities." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-surface-canvas text-navy antialiased selection:bg-primary-light selection:text-navy">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+

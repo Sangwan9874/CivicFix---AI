@@ -1,0 +1,617 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@import "./styles/dark-palette.css";
+
+@theme {
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-light: var(--color-primary-light);
+  --color-primary-border: var(--color-primary-border);
+
+  --color-navy: var(--color-navy);
+  --color-navy-muted: var(--color-navy-muted);
+
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-surface-canvas: var(--color-surface-canvas);
+
+  --color-border: var(--color-border);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-strong: var(--color-border-strong);
+
+  --color-muted: var(--color-muted);
+  --color-muted-light: var(--color-muted-light);
+
+  --color-status-success: var(--color-status-success);
+  --color-status-success-bg: var(--color-status-success-bg);
+  --color-status-warning: var(--color-status-warning);
+  --color-status-warning-bg: var(--color-status-warning-bg);
+  --color-status-danger: var(--color-status-danger);
+  --color-status-danger-bg: var(--color-status-danger-bg);
+  --color-status-info: var(--color-status-info);
+  --color-status-info-bg: var(--color-status-info-bg);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Disable default view-transition crossfade to allow custom circular clip-path animation */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  display: block;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 99999;
+}
+
+/* Prevent accidental interactions while the wave animation runs */
+.is-theme-switching {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+/* Hide native cursor across interactive elements while SmoothCursor is visible */
+.smooth-cursor-active,
+.smooth-cursor-active * {
+  cursor: none !important;
+}
+
+/* CivicFix Auth BackgroundGradientAnimation theme tokens & keyframes */
+:root {
+  --bg-grad-start: rgb(250, 246, 238);
+  --bg-grad-end: rgb(244, 237, 224);
+}
+
+[data-theme='dark'] {
+  --bg-grad-start: rgb(9, 13, 22);
+  --bg-grad-end: rgb(15, 22, 35);
+}
+
+@keyframes moveInCircle {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes moveVertical {
+  0% { transform: translateY(-50%); }
+  50% { transform: translateY(50%); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes moveHorizontal {
+  0% { transform: translateX(-50%) translateY(-10%); }
+  50% { transform: translateX(50%) translateY(10%); }
+  100% { transform: translateX(-50%) translateY(-10%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-first { animation: moveVertical 30s ease infinite; }
+  .animate-second { animation: moveInCircle 20s reverse infinite; }
+  .animate-third { animation: moveInCircle 40s linear infinite; }
+  .animate-fourth { animation: moveHorizontal 40s ease infinite; }
+  .animate-fifth { animation: moveInCircle 20s ease infinite; }
+}
+
+/* Primary Report Pill Button - crisp contrast in light and dark themes */
+.btn-pill-mint {
+  background-color: #86efac;
+  /* emerald-300 light mint */
+  color: #022c22 !important;
+  /* deep dark emerald text */
+}
+
+.btn-pill-mint:hover {
+  background-color: #bbf7d0;
+  /* emerald-200 */
+  color: #022c22 !important;
+}
+
+:root[data-theme="dark"] .btn-pill-mint {
+  background-color: #6ee7b7;
+  /* mint emerald-300 in dark mode */
+  color: #022c22 !important;
+  /* guaranteed dark text, preventing dark-palette inversion */
+}
+
+:root[data-theme="dark"] .btn-pill-mint:hover {
+  background-color: #a7f3d0;
+  /* emerald-200 */
+  color: #022c22 !important;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --sat: env(safe-area-inset-top, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+
+    --bg: #f0e5d3;
+    --card-bg: #fffdf8;
+    --ink-primary: #181a20;
+    --border-color: #e8e0ce;
+
+    --color-primary: #059669;
+    --color-primary-hover: #047857;
+    --color-primary-light: #F0FDF4;
+    --color-primary-border: #A7F3D0;
+
+    --color-navy: #181A20;
+    --color-navy-muted: #3E382E;
+
+    --color-surface-canvas: #f5f0e4;
+    --color-surface: #FFFDF8;
+    --color-surface-raised: #FFFFFF;
+
+    --color-border: #E8E0CE;
+    --color-border-subtle: #F2ECE0;
+    --color-border-strong: #D5C9B3;
+
+    --color-muted: #5C5549;
+    --color-muted-light: #7E7566;
+
+    --color-status-success: #059669;
+    --color-status-success-bg: #ECFDF5;
+    --color-status-warning: #D97706;
+    --color-status-warning-bg: #FFFBEB;
+    --color-status-danger: #EF4444;
+    --color-status-danger-bg: #FEF2F2;
+    --color-status-info: #0284C7;
+    --color-status-info-bg: #F0F9FF;
+  }
+
+  /* Dark mode for the whole site. ThemeProvider sets data-theme on <html>.
+     Components that use fixed colours are handled in styles/dark-palette.css. */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #090d16;
+    --card-bg: #0f1623;
+    --ink-primary: #e8eef7;
+    --border-color: #1f2b3e;
+
+    --color-primary: #10B981;
+    --color-primary-hover: #34D399;
+    --color-primary-light: #0F2A22;
+    --color-primary-border: #1F5C47;
+
+    --color-navy: #E8EEF7;
+    --color-navy-muted: #C2CDE0;
+
+    --color-surface-canvas: #090D16;
+    --color-surface: #0F1623;
+    --color-surface-raised: #161F30;
+
+    --color-border: #1F2B3E;
+    --color-border-subtle: #172030;
+    --color-border-strong: #2E3F5B;
+
+    --color-muted: #94A3B8;
+    --color-muted-light: #64748B;
+
+    --color-status-success-bg: #0F2A22;
+    --color-status-warning-bg: #2E2410;
+    --color-status-danger-bg: #2E1416;
+    --color-status-info-bg: #0E2333;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Browser Autofill Theme Integration (Chrome, Safari, iOS WebKit) */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-surface) inset !important;
+    -webkit-text-fill-color: var(--color-navy) !important;
+    caret-color: var(--color-navy) !important;
+    transition: background-color 5000s ease-in-out 0s;
+    font-size: 16px !important;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-canvas);
+    color: var(--color-navy);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--color-surface-canvas);
+    color: var(--color-navy);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Tabular numbers for all stats, tables, and numeric data */
+  .tabular-nums,
+  table,
+  [data-tabular],
+  .stat-value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+    border: none;
+  }
+
+  /* Suppress Microsoft Edge native password reveal */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Accessible focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Defined Type Scale Utilities */
+.text-page-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  color: var(--color-navy);
+  letter-spacing: -0.025em;
+}
+
+.text-section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  color: var(--color-navy);
+  letter-spacing: -0.02em;
+}
+
+.text-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+
+.text-body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  color: var(--color-navy-muted);
+}
+
+.text-caption {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+/* Background animated gradient for auth pages */
+@keyframes gradientMesh {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.auth-gradient-bg {
+  background: linear-gradient(-45deg, rgba(16, 185, 129, 0.08), rgba(13, 148, 136, 0.06), rgba(240, 232, 216, 0.4), rgba(16, 185, 129, 0.05));
+  background-size: 300% 300%;
+  animation: gradientMesh 12s ease infinite;
+}
+
+:root[data-theme="dark"] .auth-gradient-bg {
+  background: linear-gradient(-45deg, rgba(16, 185, 129, 0.12), rgba(20, 184, 166, 0.08), rgba(15, 42, 34, 0.35), rgba(16, 185, 129, 0.06));
+  background-size: 300% 300%;
+}
+
+/* Keyframes for subtle entrance */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Marquee animation for continuous ticker */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-33.333333%);
+  }
+}
+
+/* Workflow marquee display text */
+.landing-stroked-text {
+  -webkit-text-stroke: 0;
+  color: color-mix(in srgb, var(--color-navy) 65%, #059669 35%);
+}
+
+:root[data-theme="dark"] .landing-stroked-text {
+  -webkit-text-stroke: 0;
+  color: color-mix(in srgb, #34d399 45%, var(--color-navy) 55%);
+}
+
+/* Shimmer animation for Skeleton */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Respect user's reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .auth-gradient-bg {
+    animation: none !important;
+  }
+}
+
+/* Mobile Safe Area Inset Utilities for iOS & Android */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 1rem);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 1.5rem);
+}
+
+.pl-safe {
+  padding-left: max(env(safe-area-inset-left, 0px), 1rem);
+}
+
+.pr-safe {
+  padding-right: max(env(safe-area-inset-right, 0px), 1rem);
+}
+
+.top-safe {
+  top: max(env(safe-area-inset-top, 0px), 1rem);
+}
+
+/* Unlayered mobile input rule: overrides @layer utilities (text-xs / text-sm / text-[15px])
+   so iOS Safari and Capacitor WKWebView never auto-zoom on focus while keeping desktop unchanged. */
+@media (max-width: 767px),
+(hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: max(16px, 1rem) !important;
+  }
+}
+
+/* Capacitor iOS/mobile app-only landing page refinements (< 768px) */
+@media (max-width: 767px) {
+  html.cf-capacitor-app .cf-navbar-brand .cf-brand-mark {
+    display: none !important;
+  }
+
+  html.cf-capacitor-app .cf-navbar-brand a {
+    gap: 0 !important;
+    padding-left: 0.25rem;
+  }
+
+  html.cf-capacitor-app .cf-hero-shield-col {
+    display: none !important;
+  }
+
+  html.cf-capacitor-app .cf-hero-section {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    padding-top: calc(5.5rem + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)) !important;
+    justify-content: flex-start !important;
+    background-image: linear-gradient(180deg, #eff6f1 0%, #f8f5ec 55%, #f4ede0 100%) !important;
+  }
+
+  html[data-theme="dark"].cf-capacitor-app .cf-hero-section {
+    background-image: linear-gradient(180deg, #090d16 0%, #090d16 55%, #0f1623 100%) !important;
+  }
+
+  html.cf-capacitor-app .cf-hero-grid {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0 !important;
+  }
+
+  html.cf-capacitor-app .cf-hero-grid > div:first-child {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 1.5rem !important;
+  }
+
+  html.cf-capacitor-app .cf-hero-grid > div > * + * {
+    margin-top: 0 !important;
+  }
+
+  html.cf-capacitor-app .cf-hero-section h1 {
+    font-size: clamp(2.5rem, 11vw, 3.05rem) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.03em !important;
+  }
+
+  html.cf-capacitor-app .cf-hero-line-1,
+  html.cf-capacitor-app .cf-hero-line-2,
+  html.cf-capacitor-app .cf-hero-line-3 {
+    white-space: normal;
+  }
+
+  html.cf-capacitor-app .cf-hero-line-2,
+  html.cf-capacitor-app .cf-hero-line-3 {
+    margin-top: 0.25rem !important;
+  }
+
+  html.cf-capacitor-app .cf-hero-grid p {
+    margin-top: 0 !important;
+    font-size: 1.05rem !important;
+    line-height: 1.55 !important;
+  }
+
+  html.cf-capacitor-app .cf-hero-ctas {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.9rem !important;
+  }
+
+  html.cf-capacitor-app .cf-hero-ctas a,
+  html.cf-capacitor-app .cf-hero-ctas button {
+    max-width: 100%;
+    min-height: 46px;
+  }
+
+  html.cf-capacitor-app .cf-hero-section h1 .bg-clip-text {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #059669 !important;
+    color: #059669 !important;
+  }
+
+  html[data-theme="dark"].cf-capacitor-app .cf-hero-section h1 .bg-clip-text {
+    -webkit-text-fill-color: #34d399 !important;
+    color: #34d399 !important;
+  }
+
+  html.cf-capacitor-app .cf-hero-scroll {
+    display: none !important;
+  }
+
+  html.cf-capacitor-app .cf-tracing-beam-track {
+    top: -0.25rem;
+  }
+
+  html.cf-capacitor-app .cf-ai-preview-header {
+    padding: 0.5rem 0.75rem;
+  }
+
+  html.cf-capacitor-app .cf-ai-preview-cats {
+    padding: 0.375rem 0.75rem;
+    gap: 0.375rem;
+  }
+
+  html.cf-capacitor-app .cf-ai-preview-cats button {
+    padding: 0.25rem 0.625rem;
+    gap: 0.375rem;
+  }
+
+  html.cf-capacitor-app .cf-ai-preview-photo {
+    height: 8.75rem;
+  }
+
+  html.cf-capacitor-app .cf-ai-preview-body {
+    padding: 0.75rem 0.875rem;
+    gap: 0.5rem;
+  }
+
+  html.cf-capacitor-app .cf-ai-preview-body > * + * {
+    margin-top: 0.5rem;
+  }
+
+  html.cf-capacitor-app .cf-ai-preview-advisory,
+  html.cf-capacitor-app .cf-ai-preview-loc {
+    padding: 0.5rem 0.75rem;
+  }
+
+  html.cf-capacitor-app .cf-role-cards-grid {
+    gap: 0.75rem;
+  }
+
+  html.cf-capacitor-app .cf-role-card {
+    min-height: 0;
+    padding: 1rem 1rem 0.75rem;
+  }
+
+  html.cf-capacitor-app .cf-role-card p {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  html.cf-capacitor-app .cf-role-card-media {
+    margin-top: 0.75rem;
+    padding-top: 0.25rem;
+  }
+
+  html.cf-capacitor-app .cf-role-card-img {
+    width: 5rem;
+    height: 5rem;
+  }
+}

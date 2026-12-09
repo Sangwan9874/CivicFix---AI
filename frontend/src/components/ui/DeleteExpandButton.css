@@ -1,0 +1,151 @@
+/*
+ * From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/smart-emu-83
+ * MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+ */
+
+.civic-delete-expand-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 2px 8px rgba(220, 38, 38, 0.12);
+  cursor: pointer;
+  transition-duration: 0.3s;
+  overflow: hidden;
+  position: relative;
+}
+
+.civic-delete-expand-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.civic-delete-expand-btn__icon {
+  width: 12px;
+  transition-duration: 0.3s;
+}
+
+.civic-delete-expand-btn__icon path {
+  fill: #dc2626;
+  transition-duration: 0.3s;
+}
+
+.civic-delete-expand-btn:not(:disabled):hover {
+  width: 120px;
+  border-radius: 50px;
+  transition-duration: 0.3s;
+  background-color: rgb(255, 69, 69);
+  border-color: transparent;
+  align-items: center;
+}
+
+.civic-delete-expand-btn:not(:disabled):hover .civic-delete-expand-btn__icon path {
+  fill: white;
+}
+
+.civic-delete-expand-btn--back {
+  background-color: transparent;
+  border: 1.5px solid var(--color-border-strong, #c9bea8);
+  box-shadow: none;
+}
+
+.civic-delete-expand-btn--back .civic-delete-expand-btn__icon {
+  width: 16px;
+  color: var(--color-navy, #181a20);
+}
+
+.civic-delete-expand-btn--back:not(:disabled):hover {
+  width: 108px;
+  background-color: #059669;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+}
+
+.civic-delete-expand-btn:not(:disabled):hover .civic-delete-expand-btn__icon {
+  width: 50px;
+  transition-duration: 0.3s;
+  transform: translateY(60%);
+}
+
+.civic-delete-expand-btn--back:not(:disabled):hover .civic-delete-expand-btn__icon {
+  width: 16px;
+  color: white;
+  transform: translateX(-22px);
+}
+
+.civic-delete-expand-btn--back::before {
+  top: 50%;
+  left: 50%;
+  line-height: 2.15;
+  transform: translate(-15%, -50%);
+  opacity: 0;
+  font-size: 13px;
+}
+
+.civic-delete-expand-btn--back:not(:disabled):hover::before {
+  opacity: 1;
+  transform: translate(-5%, -50%);
+}
+
+.civic-delete-expand-btn::before {
+  position: absolute;
+  top: -20px;
+  content: attr(data-label);
+  color: white;
+  transition-duration: 0.3s;
+  font-size: 2px;
+  white-space: nowrap;
+}
+
+.civic-delete-expand-btn:not(:disabled):hover::before {
+  font-size: 13px;
+  opacity: 1;
+  transform: translateY(27px);
+  transition-duration: 0.3s;
+}
+
+.civic-delete-expand-btn--top {
+  width: 40px;
+  height: 40px;
+  background-color: rgb(20, 20, 20);
+  border: none;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.164);
+}
+
+.civic-delete-expand-btn--top .civic-delete-expand-btn__icon {
+  width: 16px;
+  color: white;
+}
+
+.civic-delete-expand-btn--top:not(:disabled):hover {
+  width: 132px;
+  background-color: #059669;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.25);
+}
+
+.civic-delete-expand-btn--top:not(:disabled):hover .civic-delete-expand-btn__icon {
+  width: 16px;
+  color: white;
+  transform: translateX(-42px);
+}
+
+.civic-delete-expand-btn--top::before {
+  top: -20px;
+  left: calc(50% + 10px);
+  transform: translateX(-50%);
+  opacity: 0;
+  font-size: 2px;
+  font-weight: 600;
+}
+
+.civic-delete-expand-btn--top:not(:disabled):hover::before {
+  font-size: 13px;
+  opacity: 1;
+  transform: translate(-50%, 30px);
+}
