@@ -1,0 +1,36 @@
+# Environment variables & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Private keys, certificates, and service credentials
+*.pem
+*.key
+*.p12
+*.crt
+*credentials*.json
+*service-account*.json
+secrets/
+
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local uploads, storage & databases
+uploads/
+storage/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & OS files
+*.log
+.DS_Store

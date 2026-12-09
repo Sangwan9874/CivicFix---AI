@@ -1,0 +1,38 @@
+# Environment variables & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Private keys, certificates, and OAuth/mobile credentials
+*.pem
+*.key
+*.p12
+*.cer
+*.mobileprovision
+GoogleService-Info.plist
+google-services.json
+
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+
+# Capacitor iOS / Android build & generated files
+ios/build/
+ios/DerivedData/
+ios/App/Pods/
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+
+# Test reports, logs & OS files
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
