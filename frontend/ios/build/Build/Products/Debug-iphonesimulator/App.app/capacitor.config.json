@@ -1,9 +1,0 @@
-{
-	"appId": "com.civicfix.app",
-	"appName": "CivicFix AI",
-	"webDir": "dist",
-	"server": {
-		"cleartext": true
-	},
-	"packageClassList": []
-}

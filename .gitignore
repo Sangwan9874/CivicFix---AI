@@ -1,0 +1,10 @@
+# iOS generated files
+frontend/ios/build/
+frontend/ios/DerivedData/
+
+# Swift Package Manager generated files
+frontend/ios/SourcePackages/
+frontend/ios/Pods/
+
+# Capacitor generated files
+frontend/ios/App/Pods/
